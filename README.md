@@ -1,5 +1,7 @@
 # F1 Live Map
 
+[![Offrimi un caffè](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ialias)
+
 Integrazione per Home Assistant che porta in dashboard la Formula 1 in diretta: durante prove
 libere, qualifiche, sprint e gara le card mostrano la mappa del circuito con le posizioni dei
 piloti, la classifica, i tempi e le altre informazioni di [f1dash.net](https://f1dash.net).
