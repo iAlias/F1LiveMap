@@ -11,11 +11,15 @@ Non serve nessun account né abbonamento.
 
 ## Installazione
 
-1. In HACS apri il menu in alto a destra e scegli **Repository personalizzati**.
-2. Aggiungi `https://github.com/iAlias/F1LiveMap` con categoria **Integrazione**.
-3. Installa **F1 Live Map** e riavvia Home Assistant.
-4. Vai in **Impostazioni → Dispositivi e servizi → Aggiungi integrazione**, cerca
-   **F1 Live Map** e conferma.
+### Dal Marketplace di Home Assistant (consigliato)
+
+1. Apri **Impostazioni → Marketplace**.
+2. Scegli **Add from link** in alto a destra.
+3. Incolla `https://github.com/iAlias/F1LiveMap` e premi **Add** (tipo **Integration**, se richiesto).
+4. Apri **F1 Live Map**, premi **Installa** e riavvia se richiesto.
+5. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → F1 Live Map**
+
+Con Home Assistant 2026.10 o precedenti si usa HACS: **Repository personalizzati**, categoria **Integration**.
 
 ## Card
 
