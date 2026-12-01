@@ -1,89 +1,88 @@
 # F1 Live Map
 
-[![Offrimi un caffè](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ialias)
+[![Buy me a coffee](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ialias)
 
-Integrazione per Home Assistant che porta in dashboard la Formula 1 in diretta: durante prove
-libere, qualifiche, sprint e gara le card mostrano la mappa del circuito con le posizioni dei
-piloti, la classifica, i tempi e le altre informazioni di [f1dash.net](https://f1dash.net).
-Fuori sessione mostrano il prossimo appuntamento con il conto alla rovescia.
+🇮🇹 [Leggi in italiano](README.it.md)
 
-Non serve nessun account né abbonamento.
+A Home Assistant integration that puts live Formula 1 on your dashboard: during practice,
+qualifying, sprints and races the cards show the circuit map with driver positions, standings,
+timing and the other information from [f1dash.net](https://f1dash.net). Outside a session they
+show the next event with a countdown.
 
-## Installazione
+No account or subscription needed.
 
-### Dal Marketplace di Home Assistant (consigliato)
+## Installation
 
-1. Apri **Impostazioni → Marketplace**.
-2. Scegli **Add from link** in alto a destra.
-3. Incolla `https://github.com/iAlias/F1LiveMap` e premi **Add** (tipo **Integration**, se richiesto).
-4. Apri **F1 Live Map**, premi **Installa** e riavvia se richiesto.
-5. **Impostazioni → Dispositivi e servizi → Aggiungi integrazione → F1 Live Map**
+### From the Home Assistant Marketplace (recommended)
 
-Con Home Assistant 2026.10 o precedenti si usa HACS: **Repository personalizzati**, categoria **Integration**.
+1. Open **Settings → Marketplace**.
+2. Select **Add from link** in the upper-right corner.
+3. Paste `https://github.com/iAlias/F1LiveMap` and select **Add** (type **Integration**, if asked).
+4. Open **F1 Live Map**, select **Install** and restart if asked.
+5. **Settings → Devices & services → Add integration → F1 Live Map**
 
-## Card
+On Home Assistant 2026.10 or older, use HACS instead: **Custom repositories**, category **Integration**.
 
-Modifica una dashboard, premi **Aggiungi scheda** e cerca "F1". Le card funzionano appena
-aggiunte, senza scrivere YAML.
+## Cards
 
-| Card | Cosa mostra |
+Edit a dashboard, select **Add card** and search for "F1". The cards work as soon as they are
+added, with no YAML. Card and entity names are in Italian.
+
+| Card | What it shows |
 |---|---|
-| **F1 Mappa live** | La mappa del circuito con le posizioni dei piloti in diretta. Il passaggio tra vista 2D, 3D e satellite si fa con i pulsanti dentro la mappa. |
-| **F1 Dashboard live** | La dashboard completa: classifica, tempi, distacchi, team radio, direzione gara. |
-| **F1 Prossima sessione** | Gran premio, tipo di sessione, data e ora locali, conto alla rovescia. |
+| **F1 Mappa live** | The circuit map with live driver positions. Buttons inside the map switch between 2D, 3D and satellite views. |
+| **F1 Dashboard live** | The full dashboard: standings, timing, gaps, team radio, race control. |
+| **F1 Prossima sessione** | Grand Prix, session type, local date and time, countdown. |
 
-Le due card live si attivano da sole quando c'è una sessione. Negli altri momenti mostrano la
-prossima sessione e il pulsante **Apri comunque**.
+The two live cards turn on by themselves when there is a session. Otherwise they show the next
+session and an **Apri comunque** (open anyway) button.
 
-Opzioni delle card live, modificabili dall'editor visuale:
+Live card options, editable in the visual editor:
 
-- **Altezza**: altezza del riquadro in pixel. La pagina incorporata ha una propria intestazione
-  sopra la mappa: se la mappa risulta tagliata, aumenta questo valore.
-- **Mostra sempre**: tiene la mappa o la dashboard visibile anche fuori sessione.
-- **Nascondi il banner dei cookie** (attivo): taglia via la fascia inferiore della pagina
-  incorporata, dove f1dash.net mostra la richiesta sui cookie. Il banner resta senza risposta,
-  non viene accettato al posto tuo. Insieme al banner sparisce tutto ciò che il sito ancora al
-  fondo della sua finestra, e gli ultimi 200-300 pixel della pagina non sono raggiungibili
-  scorrendo: se ti serve vederli, aumenta l'altezza o disattiva l'opzione.
+- **Height:** frame height in pixels. The embedded page has its own header above the map: if the
+  map is cut off, increase this value.
+- **Always show:** keeps the map or dashboard visible outside sessions too.
+- **Hide the cookie banner** (on): crops the bottom strip of the embedded page, where f1dash.net
+  shows its cookie request. The banner is left unanswered, it is not accepted on your behalf.
+  Anything else the site pins to the bottom of its window disappears with it, and the last
+  200-300 pixels of the page cannot be reached by scrolling: if you need them, increase the height
+  or turn the option off.
 
-Sotto il riquadro, **Schermo intero** porta la card a tutto schermo; lo stesso pulsante riporta
-alla dashboard. Sui dispositivi che non consentono lo schermo intero vero (ad esempio iPhone)
-la card occupa comunque tutta la finestra.
+Below the frame, **full screen** expands the card; the same button takes you back. On devices
+without true full screen (such as iPhone) the card still fills the whole window.
 
-Se dopo l'installazione le card non compaiono nel selettore, svuota la cache del browser e
-ricarica la pagina.
+If the cards do not appear in the picker after installing, clear the browser cache and reload.
 
-## Entità
+## Entities
 
-| Entità | Descrizione |
+| Entity | Description |
 |---|---|
-| `binary_sensor.f1_sessione_in_corso` | Acceso durante una sessione. Negli attributi trovi gran premio, sessione, circuito e ora di inizio. |
-| `sensor.f1_prossima_sessione` | Data e ora di inizio della prossima sessione. |
+| `binary_sensor.f1_sessione_in_corso` | On during a session. Attributes hold Grand Prix, session, circuit and start time. |
+| `sensor.f1_prossima_sessione` | Date and time of the next session. |
 
-Puoi usarle nelle automazioni, ad esempio per ricevere una notifica quando inizia la gara.
+You can use them in automations, for example to get a notification when the race starts.
 
-## Opzioni
+## Options
 
-Da **Impostazioni → Dispositivi e servizi → F1 Live Map → Configura**:
+From **Settings → Devices & services → F1 Live Map → Configure**:
 
-- **Minuti di anticipo** (predefinito 15): quanto prima dell'inizio la sessione risulta in corso.
-- **Minuti extra dopo la fine** (predefinito 30): margine per ritardi e bandiere rosse.
+- **Minutes before** (default 15): how long before the start the session counts as running.
+- **Extra minutes after the end** (default 30): margin for delays and red flags.
 
-## Limiti
+## Limitations
 
-- Il calendario indica l'ora di inizio delle sessioni ma non quella di fine. L'integrazione
-  considera 120 minuti per la gara e 60 per le altre sessioni, più i minuti extra. Se una
-  sessione dura molto più del previsto la card può chiudersi prima: aumenta i minuti extra o
-  usa **Apri comunque**.
-- Mappa e dashboard sono le pagine di f1dash.net incorporate nella card: contenuti, lingua e
-  pubblicità sono quelli del sito. I team radio sono in inglese.
-- Se f1dash.net non è raggiungibile o smette di consentire l'incorporamento, le card live non
-  possono mostrare nulla; resta il link **Apri in una nuova scheda**.
+- The calendar gives session start times but not end times. The integration assumes 120 minutes
+  for the race and 60 for other sessions, plus the extra minutes. If a session runs much longer
+  the card may close early: increase the extra minutes or use **Apri comunque**.
+- Map and dashboard are f1dash.net pages embedded in the card: content, language and advertising
+  are the site's own. Team radio is in English.
+- If f1dash.net is unreachable or stops allowing embedding, the live cards cannot show anything;
+  the open-in-new-tab link remains.
 
-## Fonti dei dati
+## Data sources
 
-- Calendario: [Jolpica F1 API](https://github.com/jolpica/jolpica-f1).
-- Mappa e dati live: [f1dash.net](https://f1dash.net).
+- Calendar: [Jolpica F1 API](https://github.com/jolpica/jolpica-f1).
+- Map and live data: [f1dash.net](https://f1dash.net).
 
-Progetto non ufficiale, non affiliato a Formula 1, FIA, f1dash.net o Jolpica. F1 e Formula 1
-sono marchi di Formula One Licensing B.V.
+Unofficial project, not affiliated with Formula 1, FIA, f1dash.net or Jolpica. F1 and Formula 1
+are trademarks of Formula One Licensing B.V.
