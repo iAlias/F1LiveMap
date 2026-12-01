@@ -19,7 +19,6 @@ jobs:
         with:
           category: integration
           # Il check brands richiede una PR separata su home-assistant/brands.
-          ignore: brands
 
   test:
     runs-on: ubuntu-latest
